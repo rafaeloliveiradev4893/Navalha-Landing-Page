@@ -7,12 +7,14 @@ import { Galeria } from "@/components/scenes/Galeria"
 import { Hero } from "@/components/scenes/Hero"
 import { Servicos } from "@/components/scenes/Servicos"
 import { Sobre } from "@/components/scenes/Sobre"
+import { Transicao } from "@/components/scenes/Transicao"
 
 export default function HomePage() {
   return (
     <>
       <main id="conteudo" tabIndex={-1} className="outline-none">
         <Hero />
+        <Transicao />
         <Sobre />
         <Servicos />
         <AntesDepois />

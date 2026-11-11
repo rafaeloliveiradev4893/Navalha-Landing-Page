@@ -1,6 +1,6 @@
 # Navalha & Co.
 
-Landing de portfólio para uma barbearia fictícia em Vila Madalena. A fase 1 deixou o layout, os tokens e o Lenis. A fase 2 acrescenta o loader da navalha e o hero com poste 3D, parallax e botão magnético. A galeria horizontal não prende mais o scroll vertical do mouse.
+Landing de portfólio para uma barbearia fictícia em Vila Madalena. A fase 1 deixou o layout, os tokens e o Lenis. A fase 2 acrescenta o loader da navalha e o hero com poste 3D. A fase 3 faz a máquina descer com o scroll e raspar o escuro até a casa. A galeria horizontal não prende mais o scroll vertical do mouse.
 
 A casa, a equipe, o telefone e o Instagram são inventados.
 
@@ -30,6 +30,7 @@ O build está pronto para a Vercel. `SITE_URL` é opcional: sem ela, o metadata 
 - A galeria rola na horizontal (arraste, trackpad ou setas) sem bloquear a rolagem vertical do mouse.
 - O loader desenha uma linha com a navalha e abre o hero em duas metades (`clip-path`).
 - No desktop, o poste 3D gira e o pente acompanha o mouse. O CTA "Agendar horário" é magnético. No celular, ou com `prefers-reduced-motion`, o poste fica no traço 2D.
+- Entre o hero e a casa, a máquina desce com o scroll e o fundo escuro abre em `clip-path`. No celular a máquina é um desenho; com movimento reduzido essa faixa some.
 
 ## Ajuste fino (já no código)
 
@@ -48,7 +49,7 @@ Em `src/lib/constants.ts`:
 | `hero.magneticRadius` | `120` | Distância em px em que o CTA começa a seguir o ponteiro. |
 | `hero.magneticStrength` | `0.38` | Quanto o botão se desloca em direção ao cursor. |
 | `hero.loaderCapMs` | `1700` | Teto de espera do loader. |
-| `scrub.clipper` | `1` | Reservado para a máquina da fase 3. Ainda não anima. |
+| `scrub.clipper` | `1` | Suavidade da máquina, em segundos. `true` cola no scroll. A abertura termina em 86% do trecho. |
 | `scrub.scissors` | `0.8` | Reservado para a abertura da tesoura. |
 | `scrub.razor` | `1` | Reservado para o comparador antes/depois. |
 | `scrub.gallery` | `1` | Reservado para o pin horizontal. |

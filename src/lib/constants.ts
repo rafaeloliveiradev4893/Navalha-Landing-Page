@@ -1,6 +1,6 @@
 /**
  * Movimento já ligado na página.
- * Scrub das cenas 3 em diante continua reservado.
+ * scrub.clipper já conduz a máquina. Os demais seguem reservados.
  */
 export const motion = {
   lenis: {
