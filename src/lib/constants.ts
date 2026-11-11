@@ -1,7 +1,6 @@
 /**
- * Valores de movimento da fase 1.
- * O lerp do Lenis já vale. Os scrub ficam reservados para as cenas seguintes
- * e ainda não dirigem nenhuma animação.
+ * Movimento já ligado na página.
+ * Scrub das cenas 3 em diante continua reservado.
  */
 export const motion = {
   lenis: {
@@ -9,6 +8,17 @@ export const motion = {
     wheelMultiplier: 0.9,
     touchMultiplier: 1.05,
     anchorOffset: -88,
+  },
+  hero: {
+    scrub: 0.65,
+    revealDuration: 1.05,
+    revealEase: "power3.inOut",
+    lineDuration: 0.95,
+    lineStagger: 0.12,
+    lineEase: "power3.out",
+    magneticRadius: 120,
+    magneticStrength: 0.38,
+    loaderCapMs: 1700,
   },
   scrub: {
     clipper: 1,

@@ -149,7 +149,7 @@ section[id] {
   position: absolute;
   left: 1rem;
   top: 0.75rem;
-  z-index: 70;
+  z-index: 90;
   transform: translateY(-200%);
   background: #b8914a;
   color: #0e0e0e;
@@ -209,5 +209,9 @@ select option {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .loader {
+    display: none !important;
   }
 }

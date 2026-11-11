@@ -22,6 +22,10 @@ export function setLenisInstance(instance: Lenis | null) {
   listeners.forEach((listener) => listener())
 }
 
+export function getLenisInstance() {
+  return current
+}
+
 export function useLenis() {
   return useSyncExternalStore(subscribe, getSnapshot, () => null)
 }

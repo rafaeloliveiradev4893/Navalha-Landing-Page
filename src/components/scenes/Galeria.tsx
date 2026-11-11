@@ -12,15 +12,14 @@ export function Galeria() {
           index="04"
           eyebrow="Galeria"
           title="O que a toalha cobre, a luz mostra."
-          lede="Arraste para o lado. Quatro cantos da casa, sem filtro de vitrine."
+          lede="A rolagem da página continua. Para ver as fotos, arraste para o lado."
           tone="dark"
         />
       </Shell>
       <div
-        data-lenis-prevent
         tabIndex={0}
-        aria-label="Galeria de fotos. Arraste para o lado ou use as setas do teclado."
-        className="mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-20 focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-gold md:px-10 md:pb-28"
+        aria-label="Galeria de fotos. Arraste na horizontal ou use as setas do teclado. A rolagem vertical segue a página."
+        className="mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain overscroll-y-auto px-5 pb-20 touch-[pan-x_pan-y] focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-gold md:px-10 md:pb-28"
       >
         {galeria.map((photo) => (
           <figure

@@ -35,6 +35,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     gsap.ticker.add(onTick)
     gsap.ticker.lagSmoothing(0)
     setLenisInstance(instance)
+    if (document.documentElement.classList.contains("is-loading")) instance.stop()
     ScrollTrigger.refresh()
 
     return () => {

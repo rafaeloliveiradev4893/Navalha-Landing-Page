@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Inter, Playfair_Display } from "next/font/google"
 import { SmoothScroll } from "@/components/providers/SmoothScroll"
+import { Loader } from "@/components/scenes/Loader"
 import { ScrollProgress } from "@/components/ui/ScrollProgress"
 import { SiteHeader } from "@/components/ui/SiteHeader"
 import { getSiteUrl } from "@/lib/site-url"
@@ -124,6 +125,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#conteudo">
           Ir para o conteúdo
         </a>
+        <noscript>
+          <style>{`.loader{display:none !important}`}</style>
+        </noscript>
+        <Loader />
         <div className="pole-rail" aria-hidden="true" />
         <SmoothScroll>
           <ScrollProgress />

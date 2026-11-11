@@ -1,6 +1,6 @@
 # Navalha & Co.
 
-Landing de portfólio para uma barbearia fictícia em Vila Madalena. Esta entrega é a **fase 1**: projeto no ar, Lenis integrado ao ScrollTrigger, tokens da marca e o layout estático de todas as seções. A coreografia de scroll (poste 3D, máquina, tesoura, navalha) entra nas fases seguintes.
+Landing de portfólio para uma barbearia fictícia em Vila Madalena. A fase 1 deixou o layout, os tokens e o Lenis. A fase 2 acrescenta o loader da navalha e o hero com poste 3D, parallax e botão magnético. A galeria horizontal não prende mais o scroll vertical do mouse.
 
 A casa, a equipe, o telefone e o Instagram são inventados.
 
@@ -27,7 +27,9 @@ O build está pronto para a Vercel. `SITE_URL` é opcional: sem ela, o metadata 
 - `prefers-reduced-motion` desliga o smoothing (`respectReducedMotion`, padrão do Lenis) e zera transições.
 - A linha dourada no topo acompanha o progresso da página.
 - Âncoras do menu (`#casa`, `#servicos`, `#galeria`, `#equipe`, `#agenda`) usam o offset do header.
-- A galeria rola na horizontal, com `data-lenis-prevent`, e aceita teclado.
+- A galeria rola na horizontal (arraste, trackpad ou setas) sem bloquear a rolagem vertical do mouse.
+- O loader desenha uma linha com a navalha e abre o hero em duas metades (`clip-path`).
+- No desktop, o poste 3D gira e o pente acompanha o mouse. O CTA "Agendar horário" é magnético. No celular, ou com `prefers-reduced-motion`, o poste fica no traço 2D.
 
 ## Ajuste fino (já no código)
 
@@ -39,14 +41,21 @@ Em `src/lib/constants.ts`:
 | `lenis.wheelMultiplier` | `0.9` | Distância de cada gesto da roda. |
 | `lenis.touchMultiplier` | `1.05` | Inércia no toque. |
 | `lenis.anchorOffset` | `-88` | Alinha com `scroll-margin-top: 5.5rem`. |
+| `hero.scrub` | `0.65` | Atraso do parallax do hero. `true` cola na rolagem. |
+| `hero.revealDuration` | `1.05` | Abertura do clip-path, ease `power3.inOut`. |
+| `hero.lineDuration` | `0.95` | Subida de cada linha do título, ease `power3.out`. |
+| `hero.lineStagger` | `0.12` | Intervalo entre as linhas. |
+| `hero.magneticRadius` | `120` | Distância em px em que o CTA começa a seguir o ponteiro. |
+| `hero.magneticStrength` | `0.38` | Quanto o botão se desloca em direção ao cursor. |
+| `hero.loaderCapMs` | `1700` | Teto de espera do loader. |
 | `scrub.clipper` | `1` | Reservado para a máquina da fase 3. Ainda não anima. |
 | `scrub.scissors` | `0.8` | Reservado para a abertura da tesoura. |
 | `scrub.razor` | `1` | Reservado para o comparador antes/depois. |
 | `scrub.gallery` | `1` | Reservado para o pin horizontal. |
 | `scrub.counters` | `0.4` | Reservado para os números. |
 
-Easings de revelação (máscara de título, cards) ainda não existem. Quando entrarem, o plano é `power3.out` nas entradas e scrub linear nas cenas presas ao scroll.
+O título do hero já usa `power3.out`. As cenas presas ao scroll que ainda não existem (máquina, tesoura, navalha) continuam com scrub linear.
 
 ## Stack
 
-Next.js (App Router), TypeScript, Tailwind, shadcn/ui, GSAP + ScrollTrigger, Lenis, Three.js com React Three Fiber (instalado, canvas na fase 2). Tipografia: Playfair Display e Inter via `next/font`.
+Next.js (App Router), TypeScript, Tailwind, shadcn/ui, GSAP + ScrollTrigger, Lenis, Three.js com React Three Fiber. Tipografia: Playfair Display e Inter via `next/font`.
