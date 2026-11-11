@@ -126,7 +126,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Ir para o conteúdo
         </a>
         <noscript>
-          <style>{`.loader,.shave-zone{display:none !important}`}</style>
+          <style>{`.loader,.shave-zone,.services-pin,.compare-zone{display:none !important}.services-static,.compare-static{display:block !important}`}</style>
         </noscript>
         <Loader />
         <div className="pole-rail" aria-hidden="true" />

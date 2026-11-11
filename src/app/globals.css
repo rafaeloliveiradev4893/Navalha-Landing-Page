@@ -212,7 +212,26 @@ select option {
   }
 
   .loader,
-  .shave-zone {
+  .shave-zone,
+  .services-pin,
+  .compare-zone {
     display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .services-static,
+  .compare-static {
+    display: none;
+  }
+
+  .service-card {
+    opacity: 0;
+    transform: translate3d(78%, 0, 0);
+  }
+
+  .service-card:first-child {
+    opacity: 1;
+    transform: none;
   }
 }
