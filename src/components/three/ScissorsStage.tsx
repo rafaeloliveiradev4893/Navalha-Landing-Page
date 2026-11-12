@@ -9,7 +9,7 @@ export default function ScissorsStage({ active }: { active: boolean }) {
       dpr={[1, 2]}
       frameloop={active ? "always" : "demand"}
       gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
-      camera={{ position: [0, 0.1, 2.55], fov: 32 }}
+      camera={{ position: [0, 0.05, 4.1], fov: 28 }}
       onCreated={({ gl }) => {
         gl.setClearColor(0x000000, 0)
       }}

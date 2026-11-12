@@ -6,36 +6,39 @@ import * as THREE from "three"
 import { scissorsMotion } from "@/components/three/scissors-motion"
 
 const steel = new THREE.MeshStandardMaterial({
-  color: "#e7ebef",
-  metalness: 0.94,
-  roughness: 0.18,
+  color: "#eceff3",
+  metalness: 0.92,
+  roughness: 0.16,
 })
 
 const gold = new THREE.MeshStandardMaterial({
   color: "#c6a15a",
-  metalness: 0.9,
-  roughness: 0.28,
+  metalness: 0.88,
+  roughness: 0.3,
 })
 
-function Blade({ side }: { side: 1 | -1 }) {
-  const group = useRef<THREE.Group>(null)
+function Half({ side }: { side: 1 | -1 }) {
+  const arm = useRef<THREE.Group>(null)
 
   useFrame(() => {
-    const rig = group.current
+    const rig = arm.current
     if (!rig) return
     rig.rotation.z = side * scissorsMotion.open
   })
 
   return (
-    <group ref={group}>
-      <mesh position={[side * 0.015, 0.62, 0]} rotation={[0, 0, side * -0.05]} material={steel}>
-        <boxGeometry args={[0.045, 1.22, 0.018]} />
+    <group ref={arm}>
+      <mesh position={[0, 0.72, side * 0.012]} material={steel}>
+        <boxGeometry args={[0.085, 1.28, 0.02]} />
       </mesh>
-      <mesh position={[side * 0.05, 0.08, 0]} material={gold}>
-        <boxGeometry args={[0.12, 0.16, 0.04]} />
+      <mesh position={[side * 0.02, 0.16, side * 0.012]} material={steel}>
+        <boxGeometry args={[0.12, 0.22, 0.028]} />
       </mesh>
-      <mesh position={[side * 0.2, -0.38, 0]} rotation={[Math.PI / 2, 0, 0]} material={gold}>
-        <torusGeometry args={[0.2, 0.04, 10, 28]} />
+      <mesh position={[0, -0.22, 0]} material={gold}>
+        <boxGeometry args={[0.07, 0.42, 0.03]} />
+      </mesh>
+      <mesh position={[side * 0.02, -0.62, 0]} material={gold}>
+        <torusGeometry args={[0.2, 0.042, 14, 32]} />
       </mesh>
     </group>
   )
@@ -43,11 +46,11 @@ function Blade({ side }: { side: 1 | -1 }) {
 
 export function ScissorsModel() {
   return (
-    <group rotation={[0.35, 0.4, 0]} position={[0, 0.05, 0]}>
-      <Blade side={1} />
-      <Blade side={-1} />
-      <mesh material={gold}>
-        <cylinderGeometry args={[0.06, 0.06, 0.08, 20]} />
+    <group rotation={[0.18, 0.28, 0]}>
+      <Half side={1} />
+      <Half side={-1} />
+      <mesh rotation={[Math.PI / 2, 0, 0]} material={gold}>
+        <cylinderGeometry args={[0.07, 0.07, 0.06, 24]} />
       </mesh>
     </group>
   )

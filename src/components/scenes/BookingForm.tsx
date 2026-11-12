@@ -177,7 +177,11 @@ export function BookingForm() {
           </p>
         </Field>
       </div>
-      <Button type="submit" size="cta" className="mt-6 w-full sm:w-auto">
+      <Button
+        type="submit"
+        size="cta"
+        className="mt-6 w-full transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-px sm:w-auto"
+      >
         Preparar WhatsApp
       </Button>
     </form>

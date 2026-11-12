@@ -112,7 +112,7 @@ export function Servicos() {
 
     const apply = (progress: number) => {
       const focus = progress * (servicos.length - 1)
-      scissorsMotion.open = 0.16 + progress * 0.72
+      scissorsMotion.open = 0.08 + progress * 0.42
       const degrees = scissorsMotion.open * (180 / Math.PI)
       if (leftBlade.current) leftBlade.current.style.transform = `rotate(${degrees}deg)`
       if (rightBlade.current) rightBlade.current.style.transform = `rotate(${-degrees}deg)`
@@ -123,7 +123,7 @@ export function Servicos() {
       cards.forEach((card, index) => {
         const distance = index - focus
         const gap = Math.abs(distance)
-        const presence = gap >= 0.72 ? 0 : 1 - gap / 0.72
+        const presence = gap >= 0.5 ? 0 : 1 - gap / 0.5
         const x = distance > 0 ? (1 - presence) * 110 : (1 - presence) * -18
         card.style.visibility = presence < 0.04 ? "hidden" : "visible"
         card.style.opacity = String(presence)
@@ -144,7 +144,7 @@ export function Servicos() {
 
     return () => {
       context.revert()
-      scissorsMotion.open = 0.18
+      scissorsMotion.open = 0.08
     }
   }, [])
 
@@ -186,16 +186,22 @@ export function Servicos() {
                   <ScissorsStage active={near} />
                 ) : (
                   <div className="flex h-full items-center justify-center" aria-hidden="true">
-                    <div className="relative h-28 w-28">
+                    <div className="relative h-36 w-28">
                       <div
                         ref={leftBlade}
-                        className="absolute bottom-1/2 left-1/2 h-16 w-3 origin-bottom -translate-x-1/2 bg-[#e7ebef]"
-                      />
+                        className="absolute top-1/2 left-1/2 h-32 w-8 origin-center -translate-x-1/2 -translate-y-1/2"
+                      >
+                        <span className="absolute bottom-1/2 left-1/2 h-16 w-1.5 -translate-x-1/2 bg-[#eceff3]" />
+                        <span className="absolute top-1/2 left-1/2 h-8 w-8 -translate-x-1/2 rounded-full border-2 border-gold" />
+                      </div>
                       <div
                         ref={rightBlade}
-                        className="absolute bottom-1/2 left-1/2 h-16 w-3 origin-bottom -translate-x-1/2 bg-[#d7b56a]"
-                      />
-                      <div className="absolute top-1/2 left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold" />
+                        className="absolute top-1/2 left-1/2 h-32 w-8 origin-center -translate-x-1/2 -translate-y-1/2"
+                      >
+                        <span className="absolute bottom-1/2 left-1/2 h-16 w-1.5 -translate-x-1/2 bg-[#d5dbe2]" />
+                        <span className="absolute top-1/2 left-1/2 h-8 w-8 -translate-x-1/2 rounded-full border-2 border-[#e7c98a]" />
+                      </div>
+                      <div className="absolute top-1/2 left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold" />
                     </div>
                   </div>
                 )}

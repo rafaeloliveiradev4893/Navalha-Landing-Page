@@ -1,4 +1,5 @@
 import { BookingForm } from "@/components/scenes/BookingForm"
+import { RazorFrame } from "@/components/scenes/RazorFrame"
 import { SectionHeading } from "@/components/ui/SectionHeading"
 import { Shell } from "@/components/ui/Shell"
 import { site } from "@/lib/site"
@@ -26,7 +27,9 @@ export function Agendamento() {
           </ul>
         </div>
         <div className="lg:col-span-7">
-          <BookingForm />
+          <RazorFrame>
+            <BookingForm />
+          </RazorFrame>
         </div>
       </Shell>
     </section>

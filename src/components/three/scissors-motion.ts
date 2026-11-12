@@ -1,3 +1,3 @@
 export const scissorsMotion = {
-  open: 0.18,
+  open: 0.08,
 }

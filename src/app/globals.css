@@ -214,15 +214,33 @@ select option {
   .loader,
   .shave-zone,
   .services-pin,
-  .compare-zone {
+  .compare-zone,
+  .gallery-pin {
     display: none !important;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .services-static,
-  .compare-static {
+  .compare-static,
+  .gallery-static {
     display: none;
+  }
+
+  .snip-photo {
+    clip-path: inset(50% 0 50% 0);
+  }
+
+  .count-value {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .razor-side:nth-child(odd) {
+    transform: scaleX(0);
+  }
+
+  .razor-side:nth-child(even) {
+    transform: scaleY(0);
   }
 
   .service-card {

@@ -1,6 +1,6 @@
 /**
  * Movimento já ligado na página.
- * scrub.clipper, scissors e razor já estão ligados. Galeria e contadores seguem reservados.
+ * Os scrubs da galeria e dos contadores também já estão ligados.
  */
 export const motion = {
   lenis: {

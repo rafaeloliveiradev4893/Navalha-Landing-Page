@@ -32,6 +32,7 @@ O build está pronto para a Vercel. `SITE_URL` é opcional: sem ela, o metadata 
 - No desktop, o poste 3D gira e o pente acompanha o mouse. O CTA "Agendar horário" é magnético. No celular, ou com `prefers-reduced-motion`, o poste fica no traço 2D.
 - Entre o hero e a casa, a máquina desce com o scroll e o fundo escuro abre em `clip-path`. No celular a máquina é um desenho; com movimento reduzido essa faixa some.
 - Nos serviços, a tesoura abre com o scroll e cada corte troca o card. No antes/depois, a navalha anda na horizontal e revela a foto de saída. Com movimento reduzido, as duas seções ficam estáticas.
+- A galeria anda na horizontal conforme a página desce, e a toalha sai de cada foto. Os cards da equipe inclinam no hover e abrem num corte. O pente revela os números. Uma navalha desenha o contorno do formulário.
 
 ## Ajuste fino (já no código)
 
@@ -53,8 +54,8 @@ Em `src/lib/constants.ts`:
 | `scrub.clipper` | `1` | Suavidade da máquina, em segundos. `true` cola no scroll. A abertura termina em 86% do trecho. |
 | `scrub.scissors` | `0.8` | Suavidade da tesoura, em segundos. A abertura da lâmina segue o progresso. |
 | `scrub.razor` | `1` | Suavidade da navalha no antes/depois. Ela vai de 10% a 88% da largura. |
-| `scrub.gallery` | `1` | Reservado para o pin horizontal. |
-| `scrub.counters` | `0.4` | Reservado para os números. |
+| `scrub.gallery` | `1` | Suavidade do pin horizontal. A toalha sai conforme a foto entra. |
+| `scrub.counters` | `0.4` | O pente revela os números. `true` cola no scroll. |
 
 O título do hero já usa `power3.out`. As cenas presas ao scroll que ainda não existem (máquina, tesoura, navalha) continuam com scrub linear.
 
