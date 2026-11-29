@@ -8,7 +8,7 @@ import { galeria } from "@/data/galeria"
 import { gsap, registerGsap, ScrollTrigger } from "@/lib/gsap"
 import { motion } from "@/lib/constants"
 
-function Slides({ interactive }: { interactive?: boolean }) {
+function Slides() {
   return (
     <>
       {galeria.map((photo) => (
@@ -25,9 +25,6 @@ function Slides({ interactive }: { interactive?: boolean }) {
               sizes="(max-width: 640px) 78vw, 42vw"
               className="object-cover"
             />
-            {interactive ? (
-              <div data-towel className="towel absolute inset-0 bg-paper" />
-            ) : null}
             <div className="pointer-events-none absolute inset-3 border border-gold/40" />
           </div>
           <figcaption className="mt-4">
@@ -64,14 +61,6 @@ export function Galeria() {
     const apply = (progress: number) => {
       travel = Math.max(0, track.scrollWidth - window.innerWidth)
       track.style.transform = `translate3d(${-progress * travel}px, 0, 0)`
-      const slides = track.querySelectorAll<HTMLElement>("[data-slide]")
-      slides.forEach((slide) => {
-        const towel = slide.querySelector<HTMLElement>("[data-towel]")
-        if (!towel) return
-        const slideLeft = slide.offsetLeft - progress * travel
-        const reveal = 1 - Math.min(1, Math.max(0, slideLeft / window.innerWidth))
-        towel.style.clipPath = `inset(${reveal * 100}% 0 0 0)`
-      })
     }
 
     apply(0)
@@ -140,7 +129,7 @@ export function Galeria() {
             ref={trackRef}
             className="flex gap-4 px-5 md:gap-6 md:px-10"
           >
-            <Slides interactive />
+            <Slides />
           </div>
         </div>
       </div>

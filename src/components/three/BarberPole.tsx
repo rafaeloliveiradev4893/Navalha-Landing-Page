@@ -1,99 +1,82 @@
 "use client"
 
-import { useLayoutEffect, useRef } from "react"
+import { useMemo, useRef } from "react"
 import { useFrame } from "@react-three/fiber"
 import * as THREE from "three"
+import { lathe, tryTangents } from "@/components/three/geom"
+import { createPbr } from "@/components/three/pbr"
 
-function createStripeTexture() {
-  const canvas = document.createElement("canvas")
-  canvas.width = 256
-  canvas.height = 512
-  const context = canvas.getContext("2d")
-  if (!context) {
-    const fallback = new THREE.CanvasTexture(canvas)
-    return fallback
-  }
-
-  context.fillStyle = "#141414"
-  context.fillRect(0, 0, canvas.width, canvas.height)
-  context.save()
-  context.translate(canvas.width / 2, canvas.height / 2)
-  context.rotate(-0.55)
-  const colors = ["#B3262E", "#F2EDE4", "#1A1814"]
-  for (let index = -16; index < 24; index += 1) {
-    context.fillStyle = colors[((index % 3) + 3) % 3] ?? "#B3262E"
-    context.fillRect(-400, index * 34, 800, 34)
-  }
-  context.restore()
-
-  const texture = new THREE.CanvasTexture(canvas)
-  texture.colorSpace = THREE.SRGBColorSpace
-  texture.wrapS = THREE.RepeatWrapping
-  texture.wrapT = THREE.RepeatWrapping
-  texture.repeat.set(1, 2)
-  texture.anisotropy = 8
-  return texture
+function createCap(flip: boolean) {
+  const geometry = lathe(
+    [
+      [0, 0],
+      [0.27, 0],
+      [0.3, 0.015],
+      [0.26, 0.04],
+      [0.24, 0.055],
+      [0.32, 0.07],
+      [0.33, 0.1],
+      [0.22, 0.12],
+      [0.16, 0.14],
+      [0, 0.14],
+    ],
+    48,
+  )
+  if (flip) geometry.rotateX(Math.PI)
+  return tryTangents(geometry)
 }
 
-const brass = new THREE.MeshStandardMaterial({
-  color: "#C6A15A",
-  metalness: 0.92,
-  roughness: 0.28,
-})
+function createFinial() {
+  return tryTangents(
+    lathe(
+      [
+        [0, 0],
+        [0.1, 0],
+        [0.12, 0.03],
+        [0.08, 0.08],
+        [0.05, 0.14],
+        [0.02, 0.18],
+        [0, 0.2],
+      ],
+      32,
+    ),
+  )
+}
 
 export function BarberPole() {
-  const group = useRef<THREE.Group>(null)
-  const stripes = useRef<THREE.MeshStandardMaterial>(null)
-
-  useLayoutEffect(() => {
-    const texture = createStripeTexture()
-    const material = stripes.current
-    if (material) {
-      material.map = texture
-      material.needsUpdate = true
-    }
-    return () => {
-      texture.dispose()
-    }
-  }, [])
+  const inner = useRef<THREE.Mesh>(null)
+  const pbr = useMemo(() => createPbr(), [])
+  const topCap = useMemo(() => createCap(false), [])
+  const bottomCap = useMemo(() => createCap(true), [])
+  const finial = useMemo(() => createFinial(), [])
 
   useFrame((_, delta) => {
-    const map = stripes.current?.map
-    const pole = group.current
-    if (!map || !pole) return
-    // Textura e rotação do Three.js são mutáveis de propósito, a cada frame.
-    // eslint-disable-next-line react-hooks/immutability
-    map.offset.y = (map.offset.y + delta * 0.22) % 1
-    pole.rotation.y += delta * 0.45
+    if (inner.current) inner.current.rotation.y += delta * 0.7
   })
 
   return (
-    <group ref={group}>
-      <mesh>
-        <cylinderGeometry args={[0.2, 0.2, 1.48, 40]} />
-        <meshStandardMaterial ref={stripes} metalness={0.12} roughness={0.42} />
+    <group>
+      <mesh ref={inner} material={pbr.helix}>
+        <cylinderGeometry args={[0.182, 0.182, 1.46, 64, 1, true]} />
       </mesh>
-      <mesh>
-        <cylinderGeometry args={[0.255, 0.255, 1.52, 40]} />
-        <meshStandardMaterial
-          color="#f4efe6"
-          transparent
-          opacity={0.16}
-          metalness={0.2}
-          roughness={0.08}
-        />
+      <mesh material={pbr.glass}>
+        <cylinderGeometry args={[0.208, 0.208, 1.5, 64, 1, true]} />
       </mesh>
-      <mesh position={[0, 0.82, 0]} material={brass}>
-        <cylinderGeometry args={[0.28, 0.3, 0.12, 32]} />
+      <pointLight intensity={2.2} color="#ffd4b0" distance={2.4} decay={2} />
+      <mesh geometry={topCap} position={[0, 0.75, 0]} material={pbr.brass} />
+      <mesh geometry={finial} position={[0, 0.88, 0]} material={pbr.gold} />
+      <mesh position={[0, 1.08, 0]} material={pbr.gold}>
+        <sphereGeometry args={[0.07, 28, 18]} />
       </mesh>
-      <mesh position={[0, 0.9, 0]} material={brass}>
-        <sphereGeometry args={[0.12, 24, 16]} />
+      <mesh geometry={bottomCap} position={[0, -0.75, 0]} material={pbr.brass} />
+      <mesh position={[0, -0.94, 0]} material={pbr.brass}>
+        <cylinderGeometry args={[0.34, 0.36, 0.07, 40]} />
       </mesh>
-      <mesh position={[0, -0.82, 0]} material={brass}>
-        <cylinderGeometry args={[0.3, 0.28, 0.12, 32]} />
+      <mesh position={[0, 0.42, 0]} rotation={[Math.PI / 2, 0, 0]} material={pbr.brass}>
+        <torusGeometry args={[0.214, 0.012, 8, 40]} />
       </mesh>
-      <mesh position={[0, -0.96, 0]} material={brass}>
-        <cylinderGeometry args={[0.36, 0.36, 0.08, 32]} />
+      <mesh position={[0, -0.42, 0]} rotation={[Math.PI / 2, 0, 0]} material={pbr.brass}>
+        <torusGeometry args={[0.214, 0.012, 8, 40]} />
       </mesh>
     </group>
   )

@@ -2,11 +2,12 @@
 
 import { useRef } from "react"
 import { Canvas, useFrame } from "@react-three/fiber"
-import { ContactShadows, Environment, Lightformer } from "@react-three/drei"
+import { ContactShadows } from "@react-three/drei"
 import * as THREE from "three"
 import { BarberPole } from "@/components/three/BarberPole"
 import { Comb } from "@/components/three/Comb"
 import { heroMotion } from "@/components/three/hero-motion"
+import { StudioLights, setupBarberGl } from "@/components/three/StudioLights"
 
 function Rig() {
   const pole = useRef<THREE.Group>(null)
@@ -92,42 +93,15 @@ export default function HeroStage({ active }: { active: boolean }) {
         powerPreference: "high-performance",
       }}
       camera={{ position: [0.1, 0.05, 3.55], fov: 34 }}
-      onCreated={({ gl }) => {
-        gl.setClearColor(0x000000, 0)
-      }}
+      onCreated={setupBarberGl}
     >
-      <ambientLight intensity={0.28} />
-      <directionalLight position={[2.4, 3.2, 2.2]} intensity={2.4} color="#ffe4bf" />
-      <directionalLight position={[-2.6, 0.6, -1.4]} intensity={1.6} color="#B8914A" />
-      <spotLight
-        position={[0.4, 2.4, 3]}
-        intensity={10}
-        angle={0.45}
-        penumbra={0.85}
-        color="#fff6e8"
-      />
-      <Environment resolution={128}>
-        <Lightformer
-          form="rect"
-          intensity={2.2}
-          color="#ffe1b0"
-          position={[2, 2, 2]}
-          scale={[4, 2, 1]}
-        />
-        <Lightformer
-          form="rect"
-          intensity={1.2}
-          color="#B8914A"
-          position={[-3, 0.5, -2]}
-          scale={[3, 2, 1]}
-        />
-      </Environment>
+      <StudioLights resolution={256} />
       <Rig />
       <ContactShadows
         position={[0, -1.15, 0]}
-        opacity={0.38}
+        opacity={0.42}
         scale={5}
-        blur={2.4}
+        blur={2.6}
         far={2.2}
         color="#000000"
       />

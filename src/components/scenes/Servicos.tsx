@@ -1,7 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react"
-import dynamic from "next/dynamic"
+import { useEffect, useRef } from "react"
 import {
   Card,
   CardContent,
@@ -16,33 +15,7 @@ import { servicos } from "@/data/servicos"
 import { formatPrice } from "@/lib/format"
 import { gsap, registerGsap, ScrollTrigger } from "@/lib/gsap"
 import { motion } from "@/lib/constants"
-import { scissorsMotion } from "@/components/three/scissors-motion"
 import { cn } from "cn"
-
-const ScissorsStage = dynamic(() => import("@/components/three/ScissorsStage"), {
-  ssr: false,
-})
-
-function subscribeWebgl(onChange: () => void) {
-  const desktop = window.matchMedia("(min-width: 768px)")
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)")
-  desktop.addEventListener("change", onChange)
-  reduced.addEventListener("change", onChange)
-  return () => {
-    desktop.removeEventListener("change", onChange)
-    reduced.removeEventListener("change", onChange)
-  }
-}
-
-function useWebglScissors() {
-  return useSyncExternalStore(
-    subscribeWebgl,
-    () =>
-      window.matchMedia("(min-width: 768px)").matches &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    () => false,
-  )
-}
 
 function ServiceCard({
   service,
@@ -84,22 +57,7 @@ function ServiceCard({
 export function Servicos() {
   const zoneRef = useRef<HTMLDivElement>(null)
   const cardsRef = useRef<HTMLDivElement>(null)
-  const leftBlade = useRef<HTMLDivElement>(null)
-  const rightBlade = useRef<HTMLDivElement>(null)
   const indexRef = useRef<HTMLParagraphElement>(null)
-  const [near, setNear] = useState(false)
-  const webgl = useWebglScissors()
-
-  useEffect(() => {
-    const zone = zoneRef.current
-    if (!zone) return
-    const observer = new IntersectionObserver(
-      ([entry]) => setNear(entry?.isIntersecting ?? false),
-      { rootMargin: "200px" },
-    )
-    observer.observe(zone)
-    return () => observer.disconnect()
-  }, [])
 
   useEffect(() => {
     const zone = zoneRef.current
@@ -112,10 +70,6 @@ export function Servicos() {
 
     const apply = (progress: number) => {
       const focus = progress * (servicos.length - 1)
-      scissorsMotion.open = 0.08 + progress * 0.42
-      const degrees = scissorsMotion.open * (180 / Math.PI)
-      if (leftBlade.current) leftBlade.current.style.transform = `rotate(${degrees}deg)`
-      if (rightBlade.current) rightBlade.current.style.transform = `rotate(${-degrees}deg)`
       const active = Math.round(focus)
       if (indexRef.current) {
         indexRef.current.textContent = `${servicos[active]?.index ?? "01"} / 04`
@@ -144,7 +98,6 @@ export function Servicos() {
 
     return () => {
       context.revert()
-      scissorsMotion.open = 0.08
     }
   }, [])
 
@@ -181,31 +134,6 @@ export function Servicos() {
               <p ref={indexRef} className="mt-4 text-sm tracking-[0.16em] text-gold uppercase">
                 01 / 04
               </p>
-              <div className="relative mx-auto mt-4 h-40 w-40 md:h-56 md:w-56">
-                {webgl && near ? (
-                  <ScissorsStage active={near} />
-                ) : (
-                  <div className="flex h-full items-center justify-center" aria-hidden="true">
-                    <div className="relative h-36 w-28">
-                      <div
-                        ref={leftBlade}
-                        className="absolute top-1/2 left-1/2 h-32 w-8 origin-center -translate-x-1/2 -translate-y-1/2"
-                      >
-                        <span className="absolute bottom-1/2 left-1/2 h-16 w-1.5 -translate-x-1/2 bg-[#eceff3]" />
-                        <span className="absolute top-1/2 left-1/2 h-8 w-8 -translate-x-1/2 rounded-full border-2 border-gold" />
-                      </div>
-                      <div
-                        ref={rightBlade}
-                        className="absolute top-1/2 left-1/2 h-32 w-8 origin-center -translate-x-1/2 -translate-y-1/2"
-                      >
-                        <span className="absolute bottom-1/2 left-1/2 h-16 w-1.5 -translate-x-1/2 bg-[#d5dbe2]" />
-                        <span className="absolute top-1/2 left-1/2 h-8 w-8 -translate-x-1/2 rounded-full border-2 border-[#e7c98a]" />
-                      </div>
-                      <div className="absolute top-1/2 left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold" />
-                    </div>
-                  </div>
-                )}
-              </div>
             </div>
             <div ref={cardsRef} className="relative min-h-[300px] md:min-h-[340px]">
               {servicos.map((service) => (

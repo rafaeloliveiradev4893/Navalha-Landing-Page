@@ -1,7 +1,6 @@
-/** Modelos previstos para o canvas da fase 2. Ainda sem geometria. */
+/** Modelos 3D da casa: poste, máquina e pente. */
 export const plannedModels = [
   "barber-pole",
-  "scissors",
   "razor",
   "clipper",
   "comb",

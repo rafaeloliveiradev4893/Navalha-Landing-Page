@@ -109,16 +109,9 @@ export function Loader() {
     paint(current)
     frame = requestAnimationFrame(tick)
 
-    const heroImage = new Image()
-    heroImage.src = "/images/interior.jpg"
-    const imageTask = heroImage.decode?.() ?? Promise.resolve()
-    void imageTask.then(
-      () => bump(0.82),
-      () => bump(0.82),
-    )
-    void document.fonts.ready.then(() => bump(0.55))
+    void document.fonts.ready.then(() => bump(0.72))
     const cap = window.setTimeout(() => bump(1), motion.hero.loaderCapMs)
-    void Promise.allSettled([document.fonts.ready, imageTask]).then(() => bump(1))
+    void document.fonts.ready.then(() => bump(1))
 
     return () => {
       alive = false

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react"
 import dynamic from "next/dynamic"
-import Image from "next/image"
 import { buttonVariants } from "@/components/ui/button"
 import { MagneticLink } from "@/components/ui/MagneticLink"
 import { PoleMark } from "@/components/ui/PoleMark"
@@ -227,7 +226,7 @@ export function Hero() {
 
         <div ref={stageRef} className="relative lg:col-span-5">
           <div
-            className="relative aspect-[4/5] bg-ink"
+            className="relative aspect-[4/5] bg-ink ring-1 ring-gold/70"
             onPointerMove={(event) => {
               const rect = event.currentTarget.getBoundingClientRect()
               heroMotion.pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1
@@ -238,15 +237,7 @@ export function Hero() {
               heroMotion.pointer.y = 0
             }}
           >
-            <Image
-              src="/images/interior.jpg"
-              alt="Salão da Navalha & Co. com cadeira de couro, espelho de moldura dourada e poste de barbearia junto à janela."
-              fill
-              preload
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover object-[center_45%]"
-            />
-            <div className="pointer-events-none absolute inset-3 border border-gold/55" />
+            <div className="pointer-events-none absolute inset-3 z-10 border border-gold/50" />
             <HeroStageSlot active={stageActive && webgl} />
           </div>
         </div>
